@@ -11,9 +11,19 @@ npm run build
 
 ## Usage
 
-### Command-Line Arguments
+### Configuration
 
-The server accepts the following command-line arguments:
+The server can be configured using either environment variables or command-line arguments. Environment variables take precedence over command-line arguments.
+
+#### Environment Variables
+
+- `MYSQL_HOST`: MySQL host (default: localhost)
+- `MYSQL_PORT`: MySQL port (default: 3306)
+- `MYSQL_USER`: MySQL user (default: root)
+- `MYSQL_PASSWORD`: MySQL password (default: empty)
+- `MYSQL_DATABASE`: MySQL database (default: test)
+
+#### Command-Line Arguments
 
 - `-h, --host`: MySQL host (default: localhost)
 - `-p, --port`: MySQL port (default: 3306)
@@ -25,22 +35,22 @@ The server accepts the following command-line arguments:
 
 Basic usage with default settings:
 ```bash
-mysql-mcp
+crimson-mysql-mcp
 ```
 
 Specify custom host and database:
 ```bash
-mysql-mcp --host db.example.com --database myapp
+crimson-mysql-mcp --host db.example.com --database myapp
 ```
 
 Using short flags:
 ```bash
-mysql-mcp -h 192.168.1.100 -u myuser -P mypass -d production
+crimson-mysql-mcp -h 192.168.1.100 -u myuser -P mypass -d production
 ```
 
 ### Claude Desktop Configuration
 
-#### Using npx (recommended after publishing to npm):
+#### Using environment variables (recommended):
 
 ```json
 {
@@ -49,44 +59,15 @@ mysql-mcp -h 192.168.1.100 -u myuser -P mypass -d production
       "command": "npx",
       "args": [
         "-y",
-        "mysql-mcp@1.0.0",
-        "--host",
-        "your-mysql-host",
-        "--port",
-        "3306",
-        "--user",
-        "your-username",
-        "--password",
-        "your-password",
-        "--database",
-        "your-database"
-      ]
-    }
-  }
-}
-```
-
-Or using short flags:
-
-```json
-{
-  "mcpServers": {
-    "mysql": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mysql-mcp@1.0.0",
-        "-h",
-        "your-mysql-host",
-        "-p",
-        "3306",
-        "-u",
-        "your-username",
-        "-P",
-        "your-password",
-        "-d",
-        "your-database"
-      ]
+        "crimson-mysql-mcp@1.0.2"
+      ],
+      "env": {
+        "MYSQL_HOST": "your-mysql-host",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "your-username",
+        "MYSQL_PASSWORD": "your-password",
+        "MYSQL_DATABASE": "your-database"
+      }
     }
   }
 }
@@ -100,14 +81,13 @@ Or using short flags:
     "mysql": {
       "command": "node",
       "args": [
-        "/path/to/your/mysql-mcp/build/index.js",
-        "-h",
-        "localhost",
-        "-u",
-        "root",
-        "-d",
-        "test"
-      ]
+        "/path/to/your/crimson-mysql-mcp/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_USER": "root",
+        "MYSQL_DATABASE": "test"
+      }
     }
   }
 }

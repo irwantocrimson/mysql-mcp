@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -38,27 +39,35 @@ const { values } = parseArgs({
   allowPositionals: true
 });
 
+// Get configuration from environment variables or command-line arguments
+const config = {
+  host: process.env.MYSQL_HOST || values.host,
+  port: parseInt(process.env.MYSQL_PORT || values.port),
+  user: process.env.MYSQL_USER || values.user,
+  password: process.env.MYSQL_PASSWORD || values.password,
+  database: process.env.MYSQL_DATABASE || values.database,
+};
+
 // Create server instance
 const server = new McpServer({
-  name: "mysql-mcp",
+  name: "crimson-mysql-mcp",
   version: "1.0.0",
 })
 
 // helper function
 async function getSchema(schemaName: string) {
-  // Create the connection to database using command-line arguments
+  // Create the connection to database using config (environment variables or command-line arguments)
   const connection = await mysql.createConnection({
-    host: values.host,
-    port: parseInt(values.port),
-    user: values.user,
-    password: values.password,
-    database: values.database,
+    host: config.host,
+    port: config.port,
+    user: config.user,
+    password: config.password,
+    database: config.database,
   });
 
   try {
     const [results] = await connection.query(
-      'DESCRIBE ?',
-      [schemaName]
+      `DESCRIBE ${mysql.escapeId(schemaName)}`
     );
 
     return results;

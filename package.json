@@ -1,10 +1,10 @@
 {
-  "name": "mysql-mcp",
-  "version": "1.0.0",
+  "name": "crimson-mysql-mcp",
+  "version": "1.0.4",
   "description": "",
   "main": "index.js",
   "bin": {
-    "mysql-mcp": "./build/index.js"
+    "crimson-mysql-mcp": "./build/index.js"
   },
   "scripts": {
     "build": "tsc && chmod 755 build/index.js",
